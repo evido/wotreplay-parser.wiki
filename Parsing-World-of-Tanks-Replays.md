@@ -19,4 +19,9 @@ The decrypted data can then be decompressed using the DEFLATE compression algori
 
 ### Extract packets
 
-...
+All that remains is reading the individual packets, the logic can be found in [packet_reader_80.cpp](../../tree/master/src/packet_reader_80.cpp). We can just read each packet as follows, the size is 12 + the unsigned 32-bit integer we find at the current position, we advance the current position with the current packet size, and continue until we reach the end.
+
+
+### Interpreting the packets
+
+The interpretation of the packets can be found here [packet.cpp](../../tree/master/src/packet.cpp)
